@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     )
 
     DATABASE_URL: str = "postgresql://nexq:nexq_secret_pass@localhost:5433/nexq"
+    DB_POOL_MIN_SIZE: int = 1
+    DB_POOL_MAX_SIZE: int = 60
     SECRET_KEY: str = "nexq-dev-secret-key-please-rotate-in-production-2026-abcdef123456"
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 1440

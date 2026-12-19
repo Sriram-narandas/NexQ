@@ -5,10 +5,14 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
     plan: free
-    healthCheckPath: /api/v1/health
+    healthCheckPath: /api/v1/ping
     envVars:
       - key: DATABASE_URL
         sync: false
+      - key: DB_POOL_MIN_SIZE
+        value: "1"
+      - key: DB_POOL_MAX_SIZE
+        value: "10"
       - key: SECRET_KEY
         generateValue: true
       - key: JWT_ALGORITHM
