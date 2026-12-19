@@ -1,0 +1,23 @@
+services:
+  db:
+    image: imresamu/postgis:18-recent-bookworm
+    container_name: nexq-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nexq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexq_secret_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-nexq}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - nexq_pgdata:/var/lib/postgresql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-nexq} -d $${POSTGRES_DB:-nexq}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  nexq_pgdata:
